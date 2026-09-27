@@ -1,0 +1,17 @@
+PS> docker container run -it ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+d9b985643753: Pull complete
+09923199ca0e: Pull complete
+aff80cac5bd2: Download complete
+Digest: sha256:da6fc2be547864451aa253836dd926da33623312df4a9a243e35dc877c378a78
+Status: Downloaded newer image for ubuntu:latest
+root@cfd2fe0dd6ea:/# mkdir -p /usr/src/app
+root@cfd2fe0dd6ea:/# ls /usr/src
+app
+root@cfd2fe0dd6ea:/# touch /usr/src/app/index.js
+root@cfd2fe0dd6ea:/# ls -l /usr/src/app
+-rw-r--r-- 1 root root 0 Sep 27 18:33 index.js
+root@cfd2fe0dd6ea:/# exit
+exit
+PS>
