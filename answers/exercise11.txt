@@ -1,0 +1,27 @@
+Exercise 11: Redis CLI
+
+
+PS C:\Users\user\Downloads\internships-26\FullStack-allParts\fullstack-part12\fs-containers\todo-app\todo-backend> docker compose -f docker-compose.dev.yml up -d
+[+] up 2/2
+ ✔ Container todo-backend-mongo-1 Started                          1.2s
+ ✔ Container todo-backend-redis-1 Started                          2.1s
+PS C:\Users\user\Downloads\internships-26\FullStack-allParts\fullstack-part12\fs-containers\todo-app\todo-backend> docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> KEYS *
+(empty array)
+127.0.0.1:6379> GET added_todos
+(nil)
+127.0.0.1:6379> SET added_todos 9001
+OK
+127.0.0.1:6379> GET added_todos
+"9001"
+127.0.0.1:6379> GET added_todos
+"9001"
+127.0.0.1:6379> GET added_todos
+"9002"
+127.0.0.1:6379> DEL added_todos
+(integer) 1
+127.0.0.1:6379> GET added_todos
+(nil)
+127.0.0.1:6379> GET added_todos
+"1"
+127.0.0.1:6379> exit
