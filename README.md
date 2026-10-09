@@ -188,3 +188,65 @@ The Phonebook application used for Exercise 12.22 is maintained in its own repos
 https://github.com/AnetByju456/Phonebook-fullstack
 
 This repository contains the containerized development setup created for the exercise.
+
+
+
+## Exercise 12.23 – My Containerized Production Environment
+
+Created a production environment for my Phonebook full-stack application using Docker and Docker Compose.
+
+### Production Architecture
+
+The production environment includes:
+
+* **Frontend:** React and Vite, built into static files and served by Nginx.
+* **Backend:** Node.js and Express running in production mode.
+* **Database:** MongoDB with persistent storage using a named Docker volume.
+* **Reverse proxy:** Nginx routes frontend requests and forwards API requests to the backend.
+
+### Production Configuration Files
+
+* `my-app-phonebook/frontend/Dockerfile`
+* `my-app-phonebook/backend/Dockerfile`
+* `my-app-phonebook/nginx.conf`
+* `my-app-phonebook/docker-compose.yml`
+
+The development configuration files from Exercise 12.22 are retained.
+
+### Running the Production Environment
+
+From the repository root, start the production services with:
+
+```powershell
+docker compose -f .\my-app-phonebook\docker-compose.yml up --build -d
+```
+
+Check the running services:
+
+```powershell
+docker compose -f .\my-app-phonebook\docker-compose.yml ps
+```
+
+Open the application at:
+
+http://localhost:8080
+
+Test the API:
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/persons"
+```
+
+Stop the production services:
+
+```powershell
+docker compose -f .\my-app-phonebook\docker-compose.yml down
+```
+
+### Verification
+
+The production API returned the saved Phonebook contacts through Nginx, confirming that requests reached the backend and database successfully.
+
+### Original Application Repository
+
+[Phonebook Full Stack – GitHub](https://github.com/AnetByju456/Phonebook-fullstack)
