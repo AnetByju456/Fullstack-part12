@@ -1,0 +1,45 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./frontend:/usr/src/app
+      - /usr/src/app/node_modules
+    expose:
+      - "5173"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    environment:
+      PORT: 3001
+      MONGODB_URI: mongodb://mongo:27017/phonebook
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+    expose:
+      - "3001"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - phonebook-mongo-data:/data/db
+    expose:
+      - "27017"
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  phonebook-mongo-data:
